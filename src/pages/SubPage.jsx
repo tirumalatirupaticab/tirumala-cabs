@@ -48,9 +48,25 @@ export default function SubPage({ pageKey, onOpenBooking }) {
   const meta = PAGE_META[pageKey] || PAGE_META.about;
 
   useEffect(() => {
-    document.title = meta.title;
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [meta.title]);
+  document.title = meta.title;
+
+  let description = document.querySelector(
+    'meta[name="description"]'
+  );
+
+  if (!description) {
+    description = document.createElement('meta');
+    description.name = 'description';
+    document.head.appendChild(description);
+  }
+
+  description.setAttribute('content', meta.subtitle);
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}, [meta.title, meta.subtitle]);
+    
+    
+  
 
   return (
     <>
